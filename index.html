@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI YouTube Script Writer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1e1e2f, #3a3a5a);
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      background: #2c2c3e;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #00d4ff;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 14px;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #00d4ff;
+      color: #000;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #00aacc;
+    }
+
+    .output {
+      margin-top: 25px;
+      background: #1a1a2a;
+      padding: 15px;
+      border-radius: 10px;
+      white-space: pre-wrap;
+      line-height: 1.5;
+    }
+
+    .copy-btn {
+      margin-top: 10px;
+      background: #28a745;
+      color: white;
+    }
+
+    .copy-btn:hover {
+      background: #1f7a34;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🎬 AI YouTube Script Writer</h1>
+
+  <label>Video Topic</label>
+  <input type="text" id="topic" placeholder="e.g. How to earn money online">
+
+  <label>Target Audience</label>
+  <input type="text" id="audience" placeholder="e.g. Students, Beginners">
+
+  <label>Video Style</label>
+  <select id="style">
+    <option value="educational">Educational</option>
+    <option value="motivational">Motivational</option>
+    <option value="storytelling">Storytelling</option>
+    <option value="tutorial">Tutorial</option>
+  </select>
+
+  <label>Video Length</label>
+  <select id="length">
+    <option value="short">Short (1-3 min)</option>
+    <option value="medium">Medium (5-7 min)</option>
+    <option value="long">Long (10+ min)</option>
+  </select>
+
+  <button onclick="generateScript()">Generate Script</button>
+
+  <div class="output" id="output"></div>
+
+  <button class="copy-btn" onclick="copyText()">Copy Script</button>
+</div>
+
+<script>
+function generateScript() {
+  const topic = document.getElementById("topic").value;
+  const audience = document.getElementById("audience").value;
+  const style = document.getElementById("style").value;
+  const length = document.getElementById("length").value;
+
+  if (!topic || !audience) {
+    alert("Please fill all fields!");
+    return;
+  }
+
+  let hook = `🔥 Hook:\n"क्या आप जानते हैं ${topic} आपके जीवन को पूरी तरह बदल सकता है?"\n\n`;
+
+  let intro = `🎯 Intro:\nHello दोस्तों! आज हम बात करेंगे ${topic} के बारे में, खासकर ${audience} के लिए। इस वीडियो में आपको step-by-step समझाया जाएगा कि कैसे आप इसका फायदा उठा सकते हैं।\n\n`;
+
+  let mainContent = `📌 Main Content:\n`;
+
+  if (style === "educational") {
+    mainContent += `1. सबसे पहले समझते हैं ${topic} क्या है।\n2. इसके फायदे और नुकसान क्या हैं।\n3. इसे practically कैसे apply करें।\n`;
+  } else if (style === "motivational") {
+    mainContent += `1. सफलता की कहानी से शुरुआत।\n2. क्यों ${topic} जरूरी है।\n3. कैसे आप आज से शुरू कर सकते हैं।\n`;
+  } else if (style === "storytelling") {
+    mainContent += `1. एक relatable कहानी से शुरुआत।\n2. problem और struggle दिखाना।\n3. solution के रूप में ${topic} explain करना।\n`;
+  } else {
+    mainContent += `1. Step 1: Basic setup\n2. Step 2: Execution\n3. Step 3: Final result\n`;
+  }
+
+  if (length === "long") {
+    mainContent += `\n4. Advanced tips\n5. Common mistakes\n6. Pro strategies\n`;
+  }
+
+  let cta = `\n🚀 CTA:\nअगर आपको यह वीडियो पसंद आया तो Like करें 👍, Channel Subscribe करें 🔔 और Comment में बताएं आपका experience क्या है!\n`;
+
+  let finalScript = hook + intro + mainContent + cta;
+
+  document.getElementById("output").innerText = finalScript;
+}
+
+function copyText() {
+  const text = document.getElementById("output").innerText;
+  navigator.clipboard.writeText(text);
+  alert("Script copied!");
+}
+</script>
+
+</body>
+</html>
